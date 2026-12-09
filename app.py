@@ -2,6 +2,7 @@ import os
 import json
 import pickle
 import asyncio
+
 import numpy as np
 import pandas as pd
 import networkx as nx
@@ -10,6 +11,7 @@ import plotly.graph_objects as go
 import streamlit as st
 import joblib
 import requests
+
 import torch
 import torch.nn.functional as F
 from torch_geometric.nn import GCNConv
