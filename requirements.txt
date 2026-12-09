@@ -1,0 +1,15 @@
+streamlit
+pandas
+numpy
+networkx
+matplotlib
+plotly
+scikit-learn
+joblib
+sentence-transformers
+requests
+autogen-agentchat
+autogen-ext
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch
+torch_geometric
