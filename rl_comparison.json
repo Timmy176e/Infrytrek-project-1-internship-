@@ -1,0 +1,1 @@
+{"learned": {"loads": [10, 12, 10], "variance": 0.888888888888889}, "round_robin": {"loads": [10, 12, 10], "variance": 0.888888888888889}, "random": {"loads": [11, 14, 7], "variance": 8.222222222222221}}
