@@ -158,17 +158,24 @@ st.divider()
 # RL comparison (static)
 # ----------------------------------------------------------------------
 
+def get_loads(entry):
+    if isinstance(entry, dict):
+        return entry.get("loads", list(entry.values())[0])
+    return entry
+
 st.subheader("Workload balancing: learned policy vs round-robin vs random")
 rl_fig = go.Figure()
-for name, loads in rl_comparison.items():
-    rl_fig.add_trace(go.Bar(name=name, x=["Worker 1", "Worker 2", "Worker 3"], y=loads))
+rl_rows = []
+for name, entry in rl_comparison.items():
+    loads = get_loads(entry)
+    rl_fig.add_trace(go.Bar(name=name, x=[f"Worker {i+1}" for i in range(len(loads))], y=loads))
+    variance = entry.get("variance") if isinstance(entry, dict) and "variance" in entry else float(np.var(loads))
+    row = {"policy": name, "variance": variance}
+    row.update({f"worker_{i+1}": l for i, l in enumerate(loads)})
+    rl_rows.append(row)
 rl_fig.update_layout(barmode="group")
 st.plotly_chart(rl_fig, use_container_width=True)
-
-rl_table = pd.DataFrame(rl_comparison).T
-rl_table["variance"] = rl_table.var(axis=1)
-st.table(rl_table)
-
+st.table(pd.DataFrame(rl_rows).set_index("policy"))
 st.divider()
 
 # ----------------------------------------------------------------------
