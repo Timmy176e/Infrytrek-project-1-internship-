@@ -8,8 +8,9 @@ scikit-learn
 joblib
 sentence-transformers
 requests
-autogen-agentchat
-autogen-ext
+openai==2.54.0
+autogen-agentchat==0.7.5
+autogen-ext==0.7.5
 --extra-index-url https://download.pytorch.org/whl/cpu
 torch
 torch_geometric
