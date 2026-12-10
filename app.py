@@ -66,16 +66,23 @@ def load_classifiers():
     priority_clf = joblib.load("priority_clf.joblib")
     return pca, type_clf, priority_clf
 
-def normalize_edges(edges, n_tasks):
-    """Handle either 0-indexed or task_id (1-indexed) edge lists."""
-    pairs = [tuple(e) for e in edges]
+def extract_pair(e):
+    if isinstance(e, dict):
+        for a_key, b_key in [("source", "target"), ("from", "to"), ("u", "v"), ("a", "b")]:
+            if a_key in e and b_key in e:
+                return int(e[a_key]), int(e[b_key])
+        vals = list(e.values())
+        return int(vals[0]), int(vals[1])
+    return int(e[0]), int(e[1])
+
+def normalize_edges(raw_edges, n_tasks):
+    pairs = [extract_pair(e) for e in raw_edges]
     if not pairs:
         return pairs
-    max_val = max(max(e) for e in pairs)
+    max_val = max(max(p) for p in pairs)
     if max_val >= n_tasks:
         pairs = [(a - 1, b - 1) for a, b in pairs]
     return pairs
-
 tasks_df = load_tasks()
 embeddings = load_embeddings()
 raw_edges = load_json("graph_edges.json")
